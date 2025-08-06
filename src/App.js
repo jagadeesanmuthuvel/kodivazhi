@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { Container, Navbar, Nav } from 'react-bootstrap';
+import { Container, Navbar, Nav, Badge } from 'react-bootstrap';
 
 import MemberList from './components/MemberList';
 import MemberDetail from './components/MemberDetail';
@@ -13,6 +13,20 @@ import initialFamilyData from './data/family.json';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
+
+// Add Google Fonts
+const FontImport = () => {
+  useEffect(() => {
+    const link = document.createElement('link');
+    link.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap';
+    link.rel = 'stylesheet';
+    document.head.appendChild(link);
+    return () => {
+      document.head.removeChild(link);
+    };
+  }, []);
+  return null;
+};
 
 function App() {
   const [members, setMembers] = useState([]);
@@ -99,19 +113,34 @@ function App() {
 
   return (
     <Router basename={process.env.PUBLIC_URL}>
-      <Navbar bg="dark" variant="dark" expand="lg">
+      <FontImport />
+      <Navbar bg="white" variant="dark" expand="lg" className="py-3">
         <Container>
-          <Navbar.Brand as={Link} to="/">Family Tree App</Navbar.Brand>
+          <Navbar.Brand as={Link} to="/">
+            <i className="fas fa-tree me-2"></i>
+            Kodivazhi
+            <Badge bg="primary" className="ms-2" style={{ fontSize: '0.6em', verticalAlign: 'super' }}>Family Tree</Badge>
+          </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
             <Nav className="me-auto">
-              <Nav.Link as={Link} to="/">Members</Nav.Link>
-              <Nav.Link as={Link} to="/tree">Tree View</Nav.Link>
-              <Nav.Link as={Link} to="/add">Add Member</Nav.Link>
+              <Nav.Link as={Link} to="/" className="mx-2">
+                <i className="fas fa-users me-1"></i> Members
+              </Nav.Link>
+              <Nav.Link as={Link} to="/tree" className="mx-2">
+                <i className="fas fa-project-diagram me-1"></i> Tree View
+              </Nav.Link>
+              <Nav.Link as={Link} to="/add" className="mx-2">
+                <i className="fas fa-user-plus me-1"></i> Add Member
+              </Nav.Link>
             </Nav>
             <Nav>
-              <Nav.Link onClick={handleExportData}>Export Data</Nav.Link>
-              <Nav.Link as="label" htmlFor="import-file">Import Data</Nav.Link>
+              <Nav.Link onClick={handleExportData} className="mx-2">
+                <i className="fas fa-file-export me-1"></i> Export
+              </Nav.Link>
+              <Nav.Link as="label" htmlFor="import-file" className="mx-2">
+                <i className="fas fa-file-import me-1"></i> Import
+              </Nav.Link>
               <input
                 type="file"
                 id="import-file"
@@ -123,29 +152,32 @@ function App() {
           </Navbar.Collapse>
         </Container>
       </Navbar>
-
-      <Routes>
-        <Route 
-          path="/" 
-          element={<MemberList members={members} onDelete={handleDeleteMember} />} 
-        />
-        <Route 
-          path="/tree" 
-          element={<FamilyTree members={members} />} 
-        />
-        <Route 
-          path="/member/:id" 
-          element={<MemberDetail members={members} onDelete={handleDeleteMember} />} 
-        />
-        <Route 
-          path="/add" 
-          element={<MemberForm members={members} onSave={handleAddMember} />} 
-        />
-        <Route 
-          path="/edit/:id" 
-          element={<MemberForm members={members} onUpdate={handleUpdateMember} />} 
-        />
-      </Routes>
+      <div className="py-4">
+        <Container className="main-content">
+          <Routes>
+            <Route 
+              path="/" 
+              element={<MemberList members={members} onDelete={handleDeleteMember} />} 
+            />
+            <Route 
+              path="/tree" 
+              element={<FamilyTree members={members} />} 
+            />
+            <Route 
+              path="/member/:id" 
+              element={<MemberDetail members={members} onDelete={handleDeleteMember} />} 
+            />
+            <Route 
+              path="/add" 
+              element={<MemberForm members={members} onSave={handleAddMember} />} 
+            />
+            <Route 
+              path="/edit/:id" 
+              element={<MemberForm members={members} onUpdate={handleUpdateMember} />} 
+            />
+          </Routes>
+        </Container>
+      </div>
       
       {/* Include debug information panel in development */}
       {process.env.NODE_ENV === 'development' && <DebugInfo appState={members} />}

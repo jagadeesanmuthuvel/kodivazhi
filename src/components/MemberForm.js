@@ -9,8 +9,10 @@ const MemberForm = ({ members, onSave, onUpdate }) => {
 
   const [formData, setFormData] = useState({
     name: '',
+    gender: 'male', // Default to male
     birthDate: '',
     deathDate: '',
+    birthPlace: '',
     parents: [],
     children: [],
     avatarUrl: 'https://via.placeholder.com/150'
@@ -112,6 +114,33 @@ const MemberForm = ({ members, onSave, onUpdate }) => {
                     onChange={handleChange}
                     required
                   />
+                </Form.Group>
+
+                <Form.Group className="mb-3">
+                  <Form.Label>Gender</Form.Label>
+                  <div>
+                    <Form.Check
+                      inline
+                      type="radio"
+                      label="Male"
+                      name="gender"
+                      id="gender-male"
+                      value="male"
+                      checked={formData.gender === 'male'}
+                      onChange={handleChange}
+                      className="me-3"
+                    />
+                    <Form.Check
+                      inline
+                      type="radio"
+                      label="Female"
+                      name="gender"
+                      id="gender-female"
+                      value="female"
+                      checked={formData.gender === 'female'}
+                      onChange={handleChange}
+                    />
+                  </div>
                 </Form.Group>
 
                 <Form.Group className="mb-3">
