@@ -31,13 +31,15 @@ body {
 /* Custom tree node styling */
 .rd3t-node circle {
   cursor: pointer;
+  r: 22; /* Increased node size */
   transition: var(--transition-smooth);
   filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.2));
 }
 
 .rd3t-node circle:hover {
-  r: 22;
+  r: 26; /* Larger on hover */
   fill: var(--primary-light);
+  filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.3));
 }
 
 .rd3t-link {
@@ -47,8 +49,11 @@ body {
 
 .rd3t-node text {
   cursor: pointer;
-  font-family: 'Poppins', sans-serif;
-  text-shadow: 0px 1px 2px rgba(0,0,0,0.1);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-size: 15px;
+  font-weight: 400; /* Reduced font weight */
+  fill: #000000; /* Darker text for better readability */
+  /* Removed stroke styles for cleaner text */
 }
 
 /* Card styling */
@@ -279,6 +284,146 @@ select[multiple] {
   margin-bottom: 20px;
 }
 
+/* Tree Link Styling */
+.custom-link {
+  stroke: #a0aeee;
+  stroke-width: 1.8px;
+  fill: none;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.custom-link:hover {
+  stroke: var(--primary-color);
+  stroke-width: 3px;
+}
+
+/* Make links more visible for deep trees with shorter edges */
+.rd3t-link {
+  stroke: #a0aeee !important;
+  stroke-width: 1.8px !important;
+  stroke-linecap: round !important; /* Rounded ends for smoother appearance */
+  stroke-linejoin: round !important; /* Smoother corners for shorter edges */
+}
+
+/* Improved tree text readability */
+.rd3t-label__title {
+  font-family: 'Poppins', 'Segoe UI', sans-serif !important;
+  font-weight: 400 !important; /* Further reduced weight */
+  /* Removed stroke for cleaner text */
+  background-color: rgba(255, 255, 255, 0.95) !important; /* More opaque for better readability */
+  padding: 3px 6px !important; /* More padding around text */
+  border-radius: 4px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important; /* Subtle shadow for depth */
+}
+
+.rd3t-label__attributes {
+  font-family: 'Poppins', 'Segoe UI', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important; /* Lighter weight for better readability */
+  color: #4A5568 !important; /* Darker text for better readability */
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+}
+
+/* Optimizations for deep trees */
+.rd3t-tree-container {
+  width: 100%;
+  height: 100%;
+  overflow: visible !important; /* Allow overflowing content to be visible */
+}
+
+.rd3t-node {
+  cursor: pointer;
+}
+
+.rd3t-link {
+  fill: none;
+}
+
+/* Tree Node Path Highlighting */
+.tree-wrapper:hover .custom-link {
+  opacity: 0.5;
+}
+
+.rd3t-node:hover + .custom-link,
+.rd3t-node:hover ~ .custom-link,
+.rd3t-node:hover .custom-link {
+  stroke: var(--primary-color);
+  stroke-width: 2.5px;
+  opacity: 1 !important;
+}
+
+/* Tree Fullscreen Mode */
+.fullscreen-tree {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background-color: white;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Help overlay styling */
+.help-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  max-width: 500px;
+  z-index: 1000;
+}
+
+.help-overlay.hide {
+  animation: fadeOut 1.5s forwards;
+}
+
+/* Deep hierarchy improvements */
+.depth-indicator {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+/* Improve tree navigation */
+.tree-nav-controls {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Help message fade-out animation */
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .container {
@@ -288,5 +433,15 @@ select[multiple] {
   
   .member-list {
     grid-template-columns: 1fr;
+  }
+  
+  .tree-wrapper {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .help-overlay {
+    width: 90%;
+    max-width: 300px;
   }
 }
