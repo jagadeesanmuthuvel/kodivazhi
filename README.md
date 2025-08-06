@@ -115,6 +115,8 @@ To view your published family tree:
 https://your-username.github.io/family-tree-app/
 ```
 
+> **Important**: GitHub Pages deployment requires proper permissions setup. See [GITHUB_PAGES_SETUP.md](./docs/GITHUB_PAGES_SETUP.md) for complete instructions.
+
 To deploy manually, you can also run:
 
 ```bash
