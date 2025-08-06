@@ -1,70 +1,150 @@
-# Getting Started with Create React App
+# 10-Generation Family Tree Web App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A static, React-based web application for visualizing, adding, updating, and removing members of a 10-generation family tree. Data is stored in a `family.json` file within the repository, allowing changes through GitHub Pull Requests (PRs). The app is freely hosted using GitHub Pages.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ✨ Features
 
-### `npm start`
+- **Interactive Family Tree:** Visualize up to ten generations with clear relationships.
+- **Add/Update/Remove Members:** User-friendly interface for modifying family records.
+- **Data Versioning:** All family information stored in `src/data/family.json` and versioned via Git.
+- **Collaborative Edits:** Changes are made through Pull Requests for review and safety.
+- **Static Hosting:** Free and fast deployment with GitHub Pages.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🚀 Getting Started
 
-### `npm test`
+### 1. Clone the Repository
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/your-username/family-tree-app.git
+cd family-tree-app
+```
 
-### `npm run build`
+### 2. Install Dependencies
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 3. Run the App Locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm start
+```
 
-### `npm run eject`
+Open http://localhost:3000 to view in your browser.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📦 Project Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── FamilyTree.js
+│   │   ├── MemberCard.js
+│   │   ├── MemberDetail.js
+│   │   ├── MemberForm.js
+│   │   └── MemberList.js
+│   └── data/
+│       └── family.json
+├── .github/workflows/gh-pages.yml
+├── README.md
+└── package.json
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🏗️ Customizing the Family Tree
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+All data is stored in `src/data/family.json`.
+Each member should follow this object structure:
 
-## Learn More
+```json
+{
+  "id": "unique-id",
+  "name": "Full Name",
+  "birthDate": "YYYY-MM-DD",
+  "deathDate": "YYYY-MM-DD or null",
+  "parents": ["parent-id-1", "parent-id-2"],
+  "children": ["child-id-1", "child-id-2"],
+  "avatarUrl": "https://link-to-image"
+}
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **IDs:** Must be unique for each family member.
+- **Parents/Children:** Reference member IDs in the same file.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📝 How to Contribute
 
-### Code Splitting
+1. Fork this repository.
+2. Clone your forked repo and create a new branch:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+git checkout -b your-feature
+```
 
-### Analyzing the Bundle Size
+3. Edit the family.json file
+   - Add, update, or remove members as needed, or use the web UI to make changes (and then download your updated family.json).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+4. Commit and push your changes:
 
-### Making a Progressive Web App
+```bash
+git add src/data/family.json
+git commit -m "Add new member: Jane Doe"
+git push origin your-feature
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+5. Open a Pull Request
+   - Go to your fork on GitHub and open a PR against the main branch of this repository.
+   - Please describe your changes!
 
-### Advanced Configuration
+6. Review and Merge
+   - After review, changes will be merged and automatically deployed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🚢 Deploying to GitHub Pages
 
-### Deployment
+The app uses GitHub Actions for automatic deployment!
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+On merges to main, the workflow in `.github/workflows/gh-pages.yml` builds and publishes the site to GitHub Pages.
 
-### `npm run build` fails to minify
+To view your published family tree:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+https://your-username.github.io/family-tree-app/
+```
+
+To deploy manually, you can also run:
+
+```bash
+npm run deploy
+```
+
+## 🛠️ Tech Stack
+
+- React
+- react-d3-tree (for visualization)
+- React Bootstrap (UI components)
+- GitHub Pages (hosting)
+
+## 🙋 FAQ
+
+**Q: How do I add a new family member?**  
+A: Use the "Add Member" function in the UI or manually edit family.json and submit a PR.
+
+**Q: Can I bulk import/export the tree?**  
+A: Download or upload your family.json file via the UI. For now, use file replace and pull request.
+
+**Q: Who can approve changes?**  
+A: Only repo maintainers can merge PRs.
+
+## 📄 License
+
+MIT License.
+
+Made with ❤️ by the contributors.
+   - Please describe your changes!
+
+6. Review and Merge
+   - After review, changes will be merged and automatically deployed.

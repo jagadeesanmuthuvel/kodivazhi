@@ -1,0 +1,56 @@
+[
+  {
+    "id": "person-1",
+    "name": "John Doe",
+    "birthDate": "1950-01-01",
+    "deathDate": null,
+    "parents": ["person-6"],
+    "children": ["person-2", "person-3"],
+    "avatarUrl": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "person-2",
+    "name": "Jane Doe",
+    "birthDate": "1975-05-15",
+    "deathDate": null,
+    "parents": ["person-1"],
+    "children": ["person-4", "person-5"],
+    "avatarUrl": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "person-3",
+    "name": "James Doe",
+    "birthDate": "1978-11-20",
+    "deathDate": null,
+    "parents": ["person-1"],
+    "children": [],
+    "avatarUrl": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "person-4",
+    "name": "Jennifer Doe",
+    "birthDate": "2000-02-10",
+    "deathDate": null,
+    "parents": ["person-2"],
+    "children": [],
+    "avatarUrl": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "person-5",
+    "name": "Jack Doe",
+    "birthDate": "2002-07-30",
+    "deathDate": null,
+    "parents": ["person-2"],
+    "children": [],
+    "avatarUrl": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "person-6",
+    "name": "Mary Doe",
+    "birthDate": "1952-03-15",
+    "deathDate": null,
+    "parents": [],
+    "children": ["person-1"],
+    "avatarUrl": "https://via.placeholder.com/150"
+  }
+]
