@@ -139,6 +139,9 @@ A: Download or upload your family.json file via the UI. For now, use file replac
 **Q: Who can approve changes?**  
 A: Only repo maintainers can merge PRs.
 
+**Q: Why are Cypress tests disabled?**  
+A: Cypress tests are temporarily disabled due to system dependency requirements. See `cypress/TESTS_DISABLED.md` for instructions on re-enabling them.
+
 ## 📄 License
 
 MIT License.

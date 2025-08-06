@@ -24,10 +24,10 @@
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "cypress:open": "cypress open",
-    "cypress:run": "cypress run",
-    "e2e": "start-server-and-test start http://localhost:3000 cypress:run",
-    "e2e:open": "start-server-and-test start http://localhost:3000 cypress:open"
+    "cypress:open:disabled": "cypress open",
+    "cypress:run:disabled": "cypress run",
+    "e2e:disabled": "start-server-and-test start http://localhost:3000 cypress:run",
+    "e2e:open:disabled": "start-server-and-test start http://localhost:3000 cypress:open"
   },
   "eslintConfig": {
     "extends": [

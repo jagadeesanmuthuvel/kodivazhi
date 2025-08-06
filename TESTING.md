@@ -2,7 +2,9 @@
 
 This document provides instructions for testing the Family Tree App.
 
-## Automated Testing with Cypress
+> **Note:** Cypress tests are currently disabled. See `cypress/TESTS_DISABLED.md` for instructions on re-enabling them.
+
+## Automated Testing with Cypress (Currently Disabled)
 
 We've set up Cypress for end-to-end testing, but it requires several system dependencies.
 
